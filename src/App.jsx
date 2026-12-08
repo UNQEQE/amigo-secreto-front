@@ -106,7 +106,7 @@ export default function App() {
 
   return (
     <>
-      {enInicio && <FotosFamilia />}
+      <FotosFamilia />
       <Nieve />
       <LucesNavidad />
       <main className={`pagina ${enInicio ? "pagina--inicio" : ""}`}>

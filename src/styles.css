@@ -108,7 +108,7 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
   50% { opacity: .52; transform: scale(.9); }
 }
 
-/* ───────── Lluvia de fotos de la familia (menú de inicio) ───────── */
+/* ───────── Lluvia de fotos de la familia ───────── */
 .lluvia-fotos {
   position: fixed; inset: 0;
   pointer-events: none; user-select: none; overflow: hidden;
@@ -337,6 +337,14 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
   border-color: var(--laton);
   box-shadow: 0 0 0 4px rgba(227, 176, 75, .26);
   outline: none;
+}
+.campo input:-webkit-autofill,
+.campo input:-webkit-autofill:hover,
+.campo input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--tinta);
+  -webkit-box-shadow: 0 0 0 1000px #fdf8ec inset;
+  box-shadow: 0 0 0 1000px #fdf8ec inset;
+  transition: background-color 5000s ease-in-out 0s;
 }
 .campo__clave { position: relative; }
 .campo__clave input { padding-right: 5.75rem !important; }

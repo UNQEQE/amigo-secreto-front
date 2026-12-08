@@ -18,6 +18,6 @@ Necesita el backend de Django corriendo en http://localhost:8000
 Las fotos se recortan a cuadrado y se reducen a 400 px en el navegador antes de enviarse.
 Toda la comunicación con la API está en `src/api.js`.
 
-## Fotos de la familia en el menú de inicio
+## Fotos de la familia de fondo
 Pon tus imágenes (`.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif`, `.jfif`) dentro de `src/assets/familia/`.
-Se detectan automáticamente y caen suavemente de fondo en la pantalla de inicio de sesión.
+Se detectan automáticamente y caen suavemente de fondo en toda la aplicación.
