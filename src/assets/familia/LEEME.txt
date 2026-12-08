@@ -1,0 +1,5 @@
+Pon aquí las fotos de la familia que quieras ver caer de fondo en el menú de inicio.
+
+Formatos compatibles: .jpg, .jpeg, .png, .webp, .gif, .avif, .jfif
+
+Solo tienes que copiar o arrastrar las imágenes a esta carpeta (puedes poner todas las que quieras, con cualquier nombre) y se mostrarán automáticamente al iniciar la app, sin necesidad de modificar el código.
