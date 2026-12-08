@@ -178,46 +178,58 @@ export default function ArbolNavidad() {
 
             {/* Guirnaldas doradas */}
             <path
+              className="arbol__guirnalda"
               d="M126 128 Q202 164 282 134"
+              fill="none"
+              stroke="rgba(246,213,128,0.58)"
+              strokeWidth="2.5"
+              strokeDasharray="6 6"
+              strokeLinecap="round"
+            />
+            <path
+              className="arbol__guirnalda arbol__guirnalda--2"
+              d="M84 248 Q200 296 322 252"
+              fill="none"
+              stroke="rgba(246,213,128,0.55)"
+              strokeWidth="2.5"
+              strokeDasharray="6 6"
+              strokeLinecap="round"
+            />
+            <path
+              className="arbol__guirnalda arbol__guirnalda--3"
+              d="M42 372 Q200 420 358 372"
               fill="none"
               stroke="rgba(246,213,128,0.52)"
               strokeWidth="2.5"
               strokeDasharray="6 6"
               strokeLinecap="round"
             />
-            <path
-              d="M84 248 Q200 296 322 252"
-              fill="none"
-              stroke="rgba(246,213,128,0.5)"
-              strokeWidth="2.5"
-              strokeDasharray="6 6"
-              strokeLinecap="round"
-            />
-            <path
-              d="M42 372 Q200 420 358 372"
-              fill="none"
-              stroke="rgba(246,213,128,0.48)"
-              strokeWidth="2.5"
-              strokeDasharray="6 6"
-              strokeLinecap="round"
-            />
 
-            {/* Lucecitas pequeñas en el follaje */}
-            <circle cx="164" cy="112" r="3.5" fill="#ffe58f" />
-            <circle cx="242" cy="126" r="3.5" fill="#ff6b81" />
-            <circle cx="132" cy="216" r="3.5" fill="#fff4d6" />
-            <circle cx="276" cy="222" r="3.5" fill="#ffe58f" />
-            <circle cx="204" cy="254" r="3.5" fill="#ff6b81" />
-            <circle cx="96" cy="336" r="3.5" fill="#ffe58f" />
-            <circle cx="310" cy="342" r="3.5" fill="#fff4d6" />
-            <circle cx="166" cy="396" r="3.5" fill="#ff6b81" />
-            <circle cx="250" cy="402" r="3.5" fill="#ffe58f" />
+            {/* Lucecitas parpadeantes en el follaje */}
+            <circle className="arbol__luz arbol__luz--1" cx="164" cy="112" r="4" fill="#ffe58f" />
+            <circle className="arbol__luz arbol__luz--2" cx="242" cy="126" r="4" fill="#ff6b81" />
+            <circle className="arbol__luz arbol__luz--3" cx="198" cy="154" r="3.6" fill="#fff4d6" />
+            <circle className="arbol__luz arbol__luz--2" cx="132" cy="216" r="4" fill="#fff4d6" />
+            <circle className="arbol__luz arbol__luz--1" cx="276" cy="222" r="4" fill="#ffe58f" />
+            <circle className="arbol__luz arbol__luz--3" cx="204" cy="254" r="4" fill="#ff6b81" />
+            <circle className="arbol__luz arbol__luz--1" cx="148" cy="288" r="3.5" fill="#6ee7b7" />
+            <circle className="arbol__luz arbol__luz--2" cx="260" cy="296" r="3.8" fill="#ffe58f" />
+            <circle className="arbol__luz arbol__luz--3" cx="96" cy="336" r="4" fill="#ffe58f" />
+            <circle className="arbol__luz arbol__luz--1" cx="310" cy="342" r="4" fill="#fff4d6" />
+            <circle className="arbol__luz arbol__luz--2" cx="166" cy="396" r="4" fill="#ff6b81" />
+            <circle className="arbol__luz arbol__luz--3" cx="250" cy="402" r="4" fill="#ffe58f" />
+            <circle className="arbol__luz arbol__luz--1" cx="62" cy="404" r="3.6" fill="#6ee7b7" />
+            <circle className="arbol__luz arbol__luz--2" cx="342" cy="406" r="3.6" fill="#ff6b81" />
           </svg>
 
           {/* Filas de chiches */}
           <div className="arbol__filas">
             {filas.map((fila, indiceFila) => (
-              <div key={indiceFila} className="arbol__fila">
+              <div
+                key={indiceFila}
+                className="arbol__fila"
+                style={{ "--entrada": `${(indiceFila * 0.08).toFixed(2)}s` }}
+              >
                 {fila.map((chiche, indiceCol) => {
                   const retraso = ((indiceFila * 3 + indiceCol) % 6) * 0.45;
                   const desplazamiento = (indiceCol % 2 === 0 ? -2 : 3);
@@ -273,6 +285,8 @@ export default function ArbolNavidad() {
           <span className="arbol__regalo arbol__regalo--der" />
         </div>
       </div>
+
+      <p className="arbol__subtitulo">Algo chico para los pocos que somos</p>
 
       {/* Modal al tocar un chiche para ver la cara bien grande */}
       {elegido &&
