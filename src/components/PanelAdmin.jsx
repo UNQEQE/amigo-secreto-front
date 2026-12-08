@@ -16,7 +16,23 @@ export default function PanelAdmin({ usuario, onUsuarioCambio }) {
   const [foto, setFoto] = useState("");
   const [soyYo, setSoyYo] = useState(false);
   const [confirmandoReinicio, setConfirmandoReinicio] = useState(false);
+  const [copiadoId, setCopiadoId] = useState(null);
   const entradaFoto = useRef(null);
+
+  const copiarInvitacion = async (p) => {
+    const mensaje = [
+      `🎄 ¡Hola ${p.nombre}! Te invito al Amigo Secreto.`,
+      `Entra aquí: ${window.location.origin}`,
+      `Toca "Crear cuenta", escribe tu nombre (${p.nombre}) y usa tu código secreto: ${p.codigo_invitacion}`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(mensaje);
+      setCopiadoId(p.id);
+      setTimeout(() => setCopiadoId((actual) => (actual === p.id ? null : actual)), 2200);
+    } catch {
+      setError(`No se pudo copiar automáticamente. Su código es: ${p.codigo_invitacion}`);
+    }
+  };
 
   const cargar = useCallback(async () => {
     try {
@@ -153,6 +169,29 @@ export default function PanelAdmin({ usuario, onUsuarioCambio }) {
                   <span className={`insignia ${p.registrado ? "insignia--verde" : ""}`}>
                     {p.registrado ? "Con cuenta" : "Sin cuenta"}
                   </span>
+                  {!p.registrado && p.codigo_invitacion && (
+                    <div className="fila__codigo">
+                      <code>{p.codigo_invitacion}</code>
+                      <button
+                        type="button"
+                        className="fila__codigo-btn"
+                        onClick={() => copiarInvitacion(p)}
+                        disabled={ocupado}
+                      >
+                        {copiadoId === p.id ? "¡Copiado!" : "Copiar invitación"}
+                      </button>
+                      <button
+                        type="button"
+                        className="fila__codigo-btn fila__codigo-btn--suave"
+                        title="Generar un código nuevo"
+                        aria-label={`Generar nuevo código para ${p.nombre}`}
+                        onClick={() => ejecutar(() => api.regenerarCodigo(p.id))}
+                        disabled={ocupado}
+                      >
+                        ↻
+                      </button>
+                    </div>
+                  )}
                 </div>
                 <div className="fila__acciones">
                   <label className="boton boton--oscuro boton--chico boton--archivo">

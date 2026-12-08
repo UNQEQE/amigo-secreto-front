@@ -49,8 +49,8 @@ async function request(path, { metodo = "GET", cuerpo, conSesion = true } = {}) 
 
 const api = {
   // Sesión
-  registrar: (nombre, password) =>
-    request("/auth/registro/", { metodo: "POST", cuerpo: { nombre, password }, conSesion: false }),
+  registrar: (nombre, codigo, password) =>
+    request("/auth/registro/", { metodo: "POST", cuerpo: { nombre, codigo, password }, conSesion: false }),
   entrar: (nombre, password) =>
     request("/auth/login/", { metodo: "POST", cuerpo: { nombre, password }, conSesion: false }),
   salir: () => request("/auth/logout/", { metodo: "POST" }),
@@ -61,6 +61,7 @@ const api = {
   agregarParticipante: (datos) => request("/participantes/", { metodo: "POST", cuerpo: datos }),
   editarParticipante: (id, datos) => request(`/participantes/${id}/`, { metodo: "PATCH", cuerpo: datos }),
   eliminarParticipante: (id) => request(`/participantes/${id}/`, { metodo: "DELETE" }),
+  regenerarCodigo: (id) => request(`/participantes/${id}/regenerar-codigo/`, { metodo: "POST" }),
   realizarSorteo: () => request("/sorteo/", { metodo: "POST" }),
   reiniciarSorteo: () => request("/sorteo/reiniciar/", { metodo: "POST" }),
   estadoSorteo: () => request("/sorteo/estado/"),

@@ -4,6 +4,7 @@ import api from "../api";
 export default function Acceso({ onAcceso }) {
   const [modo, setModo] = useState("entrar"); // "entrar" | "registro"
   const [nombre, setNombre] = useState("");
+  const [codigo, setCodigo] = useState("");
   const [password, setPassword] = useState("");
   const [verClave, setVerClave] = useState(false);
   const [enviando, setEnviando] = useState(false);
@@ -21,8 +22,10 @@ export default function Acceso({ onAcceso }) {
     setError("");
     setEnviando(true);
     try {
-      const accion = registro ? api.registrar : api.entrar;
-      onAcceso(await accion(nombre.trim(), password));
+      const respuesta = registro
+        ? await api.registrar(nombre.trim(), codigo.trim(), password)
+        : await api.entrar(nombre.trim(), password);
+      onAcceso(respuesta);
     } catch (err) {
       setError(err.message);
       setEnviando(false);
@@ -50,8 +53,8 @@ export default function Acceso({ onAcceso }) {
 
       {registro && (
         <p className="ayuda ayuda--arriba">
-          Escribe tu nombre tal como el administrador te agregó a la lista y elige una contraseña
-          (mínimo 4 caracteres).
+          Escribe tu nombre, el código secreto que te entregó el administrador y elige una
+          contraseña (mínimo 6 caracteres).
         </p>
       )}
 
@@ -71,6 +74,18 @@ export default function Acceso({ onAcceso }) {
           />
         </div>
 
+        {registro && (
+          <div className="campo">
+            <label htmlFor="codigo">Código de invitación</label>
+            <input
+              id="codigo" type="text" className="campo__codigo" value={codigo}
+              onChange={(e) => setCodigo(e.target.value.toUpperCase())}
+              placeholder="Ej: A7K9-M2P4"
+              autoComplete="off" maxLength={16} required disabled={enviando}
+            />
+          </div>
+        )}
+
         <div className="campo">
           <label htmlFor="password">Contraseña</label>
           <div className="campo__clave">
@@ -88,7 +103,7 @@ export default function Acceso({ onAcceso }) {
 
         <button
           type="submit" className="boton boton--rojo boton--grande boton--ancho"
-          disabled={enviando || !nombre.trim() || !password}
+          disabled={enviando || !nombre.trim() || !password || (registro && !codigo.trim())}
         >
           {enviando ? "Un momento…" : registro ? "Crear mi cuenta" : "Entrar"}
         </button>
