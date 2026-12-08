@@ -1,0 +1,7 @@
+Pon aquí las fotos de cada cara para colgarlas como chiches en el arbolito de Navidad.
+
+Formatos compatibles: .jpg, .jpeg, .png, .webp, .gif, .avif, .jfif
+
+Consejo: si le pones el nombre de la persona al archivo (por ejemplo "Abuela.jpg" o "Tio_Juan.png"), también aparecerá su nombre al tocar o pasar el mouse por su chiche.
+
+Se detectan automáticamente sin tocar el código.

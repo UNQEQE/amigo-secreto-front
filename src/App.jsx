@@ -3,6 +3,7 @@ import api, { alPerderSesion, borrarToken, guardarToken, leerToken } from "./api
 import Nieve from "./components/Nieve";
 import FotosFamilia from "./components/FotosFamilia";
 import LucesNavidad from "./components/LucesNavidad";
+import ArbolNavidad from "./components/ArbolNavidad";
 import Acceso from "./components/Acceso";
 import MiAmigo from "./components/MiAmigo";
 import PanelAdmin from "./components/PanelAdmin";
@@ -145,6 +146,7 @@ export default function App() {
           <p className="cabecera__sub">{subtitulo}</p>
         </header>
         {contenido}
+        {!iniciando && <ArbolNavidad />}
         <footer className="pie">
           <span aria-hidden="true">✦</span> Hecho con cariño para esta Navidad 🎄 <span aria-hidden="true">✦</span>
         </footer>

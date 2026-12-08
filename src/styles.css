@@ -174,7 +174,7 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
     max(2.5rem, env(safe-area-inset-bottom))
     max(1.25rem, env(safe-area-inset-left));
 }
-.pagina--inicio { justify-content: center; }
+.pagina--inicio { justify-content: flex-start; }
 
 .cabecera { text-align: center; margin-bottom: 1.65rem; }
 .cabecera__emblema {
@@ -348,6 +348,11 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
 }
 .campo__clave { position: relative; }
 .campo__clave input { padding-right: 5.75rem !important; }
+.campo__codigo {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
 .campo__mostrar {
   position: absolute; right: .3rem; top: 50%; transform: translateY(-50%);
   background: none; border: 0; cursor: pointer;
@@ -435,6 +440,28 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
 }
 .fila__texto { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .18rem; }
 .fila__nombre { font-weight: 700; font-size: 1.02rem; overflow-wrap: anywhere; }
+.fila__codigo {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .35rem;
+  margin-top: .22rem;
+}
+.fila__codigo code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .84rem; font-weight: 700; letter-spacing: .08em;
+  padding: .16rem .45rem; border-radius: 7px;
+  background: rgba(14, 74, 53, .12); color: var(--pino);
+  border: 1px solid rgba(14, 74, 53, .22);
+}
+.fila__codigo-btn {
+  font: inherit; font-size: .78rem; font-weight: 700;
+  padding: .2rem .55rem; border-radius: 999px;
+  border: 1px solid rgba(201, 142, 43, .65);
+  background: linear-gradient(180deg, var(--laton-claro) 0%, var(--laton) 100%);
+  color: var(--tinta); cursor: pointer; touch-action: manipulation;
+}
+.fila__codigo-btn--suave {
+  background: transparent; border-color: rgba(43, 29, 20, .25); color: #5b4a3a;
+}
+.fila__codigo-btn:disabled { opacity: .45; cursor: not-allowed; }
 .fila__acciones { display: flex; align-items: center; gap: .3rem; flex-shrink: 0; }
 
 .quitar {
@@ -527,6 +554,217 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
   100% { transform: rotate(0); }
 }
 
+/* ───────── Arbolito de Navidad con chiches de caras ───────── */
+.arbol-seccion { overflow: visible; }
+
+.arbol {
+  position: relative;
+  width: min(100%, 440px);
+  margin: .35rem auto 0;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.arbol__estrella {
+  position: relative; z-index: 2;
+  width: 56px; height: 56px;
+  margin-bottom: -18px;
+  filter:
+    drop-shadow(0 0 12px rgba(255, 224, 125, .95))
+    drop-shadow(0 0 28px rgba(227, 176, 75, .55));
+  animation: brillar-estrella 3.2s ease-in-out infinite;
+}
+.arbol__estrella svg { width: 100%; height: 100%; display: block; }
+@keyframes brillar-estrella {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.08) rotate(3deg); }
+}
+
+.arbol__cuerpo {
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 58px 20px 30px;
+}
+
+.arbol__pino {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .42));
+  pointer-events: none;
+}
+
+.arbol__filas {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 14px;
+}
+
+.arbol__fila {
+  display: flex; align-items: flex-start; justify-content: center;
+  gap: 12px;
+}
+
+.chiche {
+  position: relative;
+  display: inline-flex; flex-direction: column; align-items: center;
+  background: none; border: 0; padding: 0;
+  color: var(--papel); font: inherit;
+  cursor: pointer; touch-action: manipulation;
+  transform-origin: top center;
+  margin-top: var(--desfase, 0px);
+  animation: mecer 4.8s ease-in-out var(--retraso, 0s) infinite;
+  transition: transform .18s ease, filter .18s ease;
+}
+.chiche--deco { cursor: default; }
+@media (hover: hover) {
+  .chiche:not(.chiche--deco):hover {
+    animation-play-state: paused;
+    transform: scale(1.12);
+    z-index: 3;
+    filter: drop-shadow(0 0 12px rgba(246, 213, 128, .65));
+  }
+}
+.chiche:not(.chiche--deco):active { transform: scale(1.06); }
+
+@keyframes mecer {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+.chiche__tapa {
+  position: relative; z-index: 2;
+  width: 16px; height: 9px;
+  margin-bottom: -3px;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(90deg, #b88122 0%, #ffe699 48%, #b88122 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .35);
+}
+.chiche__tapa::before {
+  content: "";
+  position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1.8px solid var(--laton-claro);
+}
+
+.chiche__esfera {
+  position: relative;
+  width: var(--chiche-pc, 64px);
+  height: var(--chiche-pc, 64px);
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid; place-items: center;
+  border: 3px solid var(--chiche-borde, var(--laton-claro));
+  background: var(--chiche-fondo, var(--arandano));
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, .48),
+    0 0 0 1px rgba(255, 255, 255, .25);
+}
+.chiche__esfera img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: center 22%;
+}
+.chiche__esfera::after {
+  content: "";
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(ellipse 52% 32% at 32% 20%, rgba(255, 255, 255, .44) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle at 50% 50%, transparent 62%, rgba(0, 0, 0, .28) 100%);
+  pointer-events: none;
+}
+
+.chiche__simbolo {
+  font-size: calc(var(--chiche-pc, 64px) * .42);
+  color: #fff6dc;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .4);
+}
+
+.chiche__nombre {
+  margin-top: 4px;
+  max-width: calc(var(--chiche-pc, 64px) + 18px);
+  padding: 1px 7px; border-radius: 999px;
+  font-size: .68rem; font-weight: 700; line-height: 1.35;
+  color: var(--papel);
+  background: rgba(7, 29, 22, .86);
+  border: 1px solid rgba(227, 176, 75, .42);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+}
+
+.chiche--rojo      { --chiche-borde: #f5b841; --chiche-fondo: radial-gradient(circle at 35% 30%, #e63956, #8f142b); }
+.chiche--dorado    { --chiche-borde: #fff0b8; --chiche-fondo: radial-gradient(circle at 35% 30%, #f8d675, #b07618); }
+.chiche--esmeralda { --chiche-borde: #e8be5a; --chiche-fondo: radial-gradient(circle at 35% 30%, #34a071, #0d4a31); }
+.chiche--champan   { --chiche-borde: #e06a7c; --chiche-fondo: radial-gradient(circle at 35% 30%, #fff4db, #c9a97c); }
+
+.arbol__base {
+  position: relative;
+  display: flex; align-items: flex-end; justify-content: center; gap: 14px;
+  margin-top: -6px; padding-bottom: 4px;
+}
+.arbol__tronco {
+  width: 54px; height: 42px;
+  border-radius: 4px 4px 8px 8px;
+  background: linear-gradient(90deg, #3b2212 0%, #6b4126 48%, #361e10 100%);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .4);
+}
+.arbol__regalo {
+  position: relative; display: block;
+  border-radius: 5px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .35);
+}
+.arbol__regalo::before,
+.arbol__regalo::after {
+  content: ""; position: absolute; background: var(--laton-claro);
+}
+.arbol__regalo::before { top: 0; bottom: 0; left: 50%; width: 6px; transform: translateX(-50%); }
+.arbol__regalo::after  { left: 0; right: 0; top: 50%; height: 6px; transform: translateY(-50%); }
+
+.arbol__regalo--izq {
+  width: 44px; height: 34px;
+  background: linear-gradient(160deg, #d92b4b, #961630);
+}
+.arbol__regalo--der {
+  width: 38px; height: 28px;
+  background: linear-gradient(160deg, #25875f, #114d35);
+}
+
+/* Modal al tocar un chiche */
+.chiche-modal {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center; padding: 1.5rem;
+  background: rgba(5, 22, 17, .82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: aparecer .18s ease-out;
+}
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+.chiche-modal__contenido {
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  padding: 1.6rem 1.8rem 1.4rem;
+  border-radius: 24px;
+  background: linear-gradient(165deg, rgba(16, 61, 47, .96), rgba(8, 34, 26, .98));
+  border: 1.5px solid rgba(227, 176, 75, .55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  max-width: min(92vw, 340px);
+}
+.chiche-grande {
+  display: flex; flex-direction: column; align-items: center;
+}
+.chiche-grande .chiche__tapa { width: 34px; height: 18px; margin-bottom: -5px; }
+.chiche-grande .chiche__tapa::before { width: 15px; height: 15px; top: -11px; border-width: 2.5px; }
+.chiche-grande .chiche__esfera {
+  width: min(64vw, 220px);
+  height: min(64vw, 220px);
+  border-width: 5px;
+}
+.chiche-modal__nombre {
+  margin: 0;
+  font-family: var(--serif); font-weight: 800; font-size: 1.6rem;
+  color: var(--laton-claro); text-align: center;
+}
+
 /* ───────── Móvil y accesibilidad ───────── */
 @media (max-width: 600px) {
   .guirnalda { height: 34px; }
@@ -582,6 +820,20 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
   .aviso .acciones--fila .boton { flex: 1; }
 
   .pie { margin-top: 1.25rem; font-size: .85rem; }
+
+  .arbol__estrella { width: 46px; height: 46px; margin-bottom: -14px; }
+  .arbol__cuerpo { min-height: 290px; padding: 48px 10px 24px; }
+  .arbol__filas { gap: 10px; }
+  .arbol__fila { gap: 8px; }
+  .chiche__esfera {
+    width: var(--chiche-movil, 52px);
+    height: var(--chiche-movil, 52px);
+    border-width: 2.5px;
+  }
+  .chiche__simbolo { font-size: calc(var(--chiche-movil, 52px) * .42); }
+  .chiche__tapa { width: 13px; height: 7px; }
+  .chiche__tapa::before { width: 7px; height: 7px; top: -5px; border-width: 1.5px; }
+  .chiche__nombre { font-size: .62rem; max-width: calc(var(--chiche-movil, 52px) + 14px); }
 }
 
 @media (max-width: 340px) {
@@ -591,6 +843,7 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .nieve, .lluvia-fotos { display: none; }
   .guirnalda__foco { animation: none; opacity: .9; }
+  .arbol__estrella, .chiche { animation: none; }
   .etiqueta-grande { animation: none; }
   .boton, .pestana { transition: none; }
 }

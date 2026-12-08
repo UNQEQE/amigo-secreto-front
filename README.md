@@ -21,3 +21,7 @@ Toda la comunicación con la API está en `src/api.js`.
 ## Fotos de la familia de fondo
 Pon tus imágenes (`.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif`, `.jfif`) dentro de `src/assets/familia/`.
 Se detectan automáticamente y caen suavemente de fondo en toda la aplicación.
+
+## Fotos de caras en el arbolito (chiches)
+Pon las fotos de cada cara dentro de `src/assets/arbol/`.
+Se cuelgan automáticamente como chiches redondos en el arbolito de Navidad (si nombras cada archivo con el nombre de la persona, por ejemplo `Abuela.jpg`, también se muestra su nombre).
