@@ -21,13 +21,25 @@ function extraerNombre(ruta) {
   return base.charAt(0).toUpperCase() + base.slice(1);
 }
 
+function esAbuelaVega(nombre) {
+  return /^abue?la\s+vega$/i.test(nombre.trim());
+}
+
 const CHICHES_FOTOS = Object.entries(modulosChiches)
-  .sort(([a], [b]) => a.localeCompare(b, "es"))
-  .map(([ruta, src], indice) => ({
+  .map(([ruta, src]) => ({
     id: ruta,
     src,
     nombre: extraerNombre(ruta),
-    color: COLORES[indice % COLORES.length],
+  }))
+  .sort((a, b) => {
+    if (esAbuelaVega(a.nombre)) return -1;
+    if (esAbuelaVega(b.nombre)) return 1;
+    return a.id.localeCompare(b.id, "es");
+  })
+  .map((item, indice) => ({
+    ...item,
+    destacado: esAbuelaVega(item.nombre),
+    color: esAbuelaVega(item.nombre) ? "dorado" : COLORES[indice % COLORES.length],
   }));
 
 // Chiches decorativos de muestra cuando todavía no se han puesto fotos en src/assets/arbol/
@@ -232,10 +244,10 @@ export default function ArbolNavidad() {
                     <button
                       key={chiche.id}
                       type="button"
-                      className={`chiche chiche--${chiche.color}`}
+                      className={`chiche chiche--${chiche.color} ${chiche.destacado ? "chiche--destacado" : ""}`}
                       style={{
                         "--retraso": `${retraso}s`,
-                        "--desfase": `${desplazamiento}px`,
+                        "--desfase": `${chiche.destacado ? 0 : desplazamiento}px`,
                       }}
                       onClick={() => setElegido(chiche)}
                       title={chiche.nombre || "Ver foto"}

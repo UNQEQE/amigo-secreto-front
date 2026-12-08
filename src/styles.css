@@ -682,7 +682,7 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
 
 .chiche__nombre {
   margin-top: 4px;
-  max-width: calc(var(--chiche-pc, 64px) + 18px);
+  max-width: calc(var(--chiche-pc, 64px) + 24px);
   padding: 1px 7px; border-radius: 999px;
   font-size: .68rem; font-weight: 700; line-height: 1.35;
   color: var(--papel);
@@ -690,6 +690,21 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
   border: 1px solid rgba(227, 176, 75, .42);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+}
+
+.chiche--destacado .chiche__esfera {
+  width: calc(var(--chiche-pc, 64px) + 14px);
+  height: calc(var(--chiche-pc, 64px) + 14px);
+  border-width: 3.5px;
+  box-shadow:
+    0 0 18px rgba(246, 213, 128, .65),
+    0 10px 22px rgba(0, 0, 0, .5);
+}
+.chiche--destacado .chiche__nombre {
+  max-width: none;
+  font-size: .74rem;
+  color: var(--laton-claro);
+  border-color: rgba(246, 213, 128, .75);
 }
 
 .chiche--rojo      { --chiche-borde: #f5b841; --chiche-fondo: radial-gradient(circle at 35% 30%, #e63956, #8f142b); }
@@ -824,16 +839,22 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
   .arbol__estrella { width: 46px; height: 46px; margin-bottom: -14px; }
   .arbol__cuerpo { min-height: 290px; padding: 48px 10px 24px; }
   .arbol__filas { gap: 10px; }
-  .arbol__fila { gap: 8px; }
+  .arbol__fila { gap: 6px; }
   .chiche__esfera {
     width: var(--chiche-movil, 52px);
     height: var(--chiche-movil, 52px);
     border-width: 2.5px;
   }
+  .chiche--destacado .chiche__esfera {
+    width: calc(var(--chiche-movil, 52px) + 12px);
+    height: calc(var(--chiche-movil, 52px) + 12px);
+    border-width: 3px;
+  }
   .chiche__simbolo { font-size: calc(var(--chiche-movil, 52px) * .42); }
   .chiche__tapa { width: 13px; height: 7px; }
   .chiche__tapa::before { width: 7px; height: 7px; top: -5px; border-width: 1.5px; }
-  .chiche__nombre { font-size: .62rem; max-width: calc(var(--chiche-movil, 52px) + 14px); }
+  .chiche__nombre { font-size: .6rem; max-width: calc(var(--chiche-movil, 52px) + 16px); padding: 1px 5px; }
+  .chiche--destacado .chiche__nombre { max-width: none; font-size: .68rem; padding: 1px 8px; }
 }
 
 @media (max-width: 340px) {
