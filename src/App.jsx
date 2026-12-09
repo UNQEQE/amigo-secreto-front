@@ -4,6 +4,7 @@ import Nieve from "./components/Nieve";
 import FotosFamilia from "./components/FotosFamilia";
 import LucesNavidad from "./components/LucesNavidad";
 import ArbolNavidad from "./components/ArbolNavidad";
+import Tutorial, { debeMostrarTutorial } from "./components/Tutorial";
 import Acceso from "./components/Acceso";
 import MiAmigo from "./components/MiAmigo";
 import PanelAdmin from "./components/PanelAdmin";
@@ -13,6 +14,7 @@ export default function App() {
   const [iniciando, setIniciando] = useState(Boolean(leerToken()));
   const [errorInicio, setErrorInicio] = useState("");
   const [vista, setVista] = useState("panel"); // solo para el administrador: "panel" | "amigo"
+  const [mostrarTutorial, setMostrarTutorial] = useState(() => debeMostrarTutorial());
 
   const recuperarSesion = () => {
     setErrorInicio("");
@@ -144,6 +146,13 @@ export default function App() {
             <span />
           </div>
           <p className="cabecera__sub">{subtitulo}</p>
+          <button
+            type="button"
+            className="cabecera__ayuda"
+            onClick={() => setMostrarTutorial(true)}
+          >
+            <span aria-hidden="true">📖</span> ¿Cómo funciona?
+          </button>
         </header>
         {contenido}
         {!iniciando && <ArbolNavidad />}
@@ -151,6 +160,7 @@ export default function App() {
           <span aria-hidden="true">✦</span> Hecho con cariño para esta Navidad 🎄 <span aria-hidden="true">✦</span>
         </footer>
       </main>
+      <Tutorial abierto={mostrarTutorial} onCerrar={() => setMostrarTutorial(false)} />
     </>
   );
 }

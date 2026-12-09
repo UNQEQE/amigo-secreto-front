@@ -247,6 +247,28 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
   line-height: 1.5; color: #e8f3eb;
   text-shadow: 0 2px 10px rgba(0, 0, 0, .7);
 }
+.cabecera__ayuda {
+  margin-top: .75rem;
+  display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 40px; padding: .42rem 1.05rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(227, 176, 75, .55);
+  background: rgba(8, 36, 28, .74);
+  color: var(--laton-claro);
+  font: inherit; font-size: .92rem; font-weight: 700;
+  cursor: pointer; touch-action: manipulation;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+  transition: transform .15s ease, background-color .15s ease;
+}
+@media (hover: hover) {
+  .cabecera__ayuda:hover {
+    transform: translateY(-2px);
+    background: rgba(16, 61, 47, .88);
+  }
+}
+.cabecera__ayuda:active { transform: scale(.97); }
 
 /* ───────── Tarjetas navideñas tipo postal ───────── */
 .panel {
@@ -887,6 +909,179 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
   color: var(--laton-claro); text-align: center;
 }
 
+/* ───────── Tutorial paso a paso (pensado para abuelitos) ───────── */
+.tutorial-fondo {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center;
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    1rem
+    max(1rem, env(safe-area-inset-bottom));
+  background: rgba(4, 18, 14, .82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: aparecer .2s ease-out;
+}
+
+.tutorial {
+  position: relative;
+  width: min(100%, 490px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 1.35rem 1.45rem 1.3rem;
+  border-radius: 24px;
+  background: linear-gradient(165deg, rgba(16, 63, 48, .97) 0%, rgba(8, 33, 25, .99) 100%);
+  border: 1.5px solid rgba(227, 176, 75, .6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 198, .25),
+    0 26px 64px rgba(0, 0, 0, .6);
+  color: var(--papel);
+  animation: abrir-chiche .3s cubic-bezier(.22, 1.15, .36, 1) both;
+}
+
+.tutorial__barra {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+}
+.tutorial__contador {
+  font-size: .86rem; font-weight: 700; letter-spacing: .04em;
+  color: var(--laton-claro);
+  padding: .25rem .75rem; border-radius: 999px;
+  background: rgba(227, 176, 75, .14);
+  border: 1px solid rgba(227, 176, 75, .38);
+}
+.tutorial__cerrar {
+  background: rgba(251, 244, 228, .08);
+  border: 1px solid rgba(251, 244, 228, .25);
+  color: var(--papel);
+  width: 40px; height: 40px; border-radius: 50%;
+  font-size: 1.05rem; font-weight: 700;
+  cursor: pointer; touch-action: manipulation;
+  display: inline-grid; place-items: center;
+}
+@media (hover: hover) {
+  .tutorial__cerrar:hover { background: rgba(251, 244, 228, .18); }
+}
+
+.tutorial__puntos {
+  display: flex; justify-content: center; gap: .5rem;
+  margin: .85rem 0 .65rem;
+}
+.tutorial__punto {
+  width: 10px; height: 10px; padding: 0; border: 0;
+  border-radius: 999px;
+  background: rgba(251, 244, 228, .28);
+  cursor: pointer;
+  transition: width .2s ease, background-color .2s ease;
+}
+.tutorial__punto--activo {
+  width: 28px;
+  background: var(--laton-claro);
+}
+
+.tutorial__cuerpo {
+  text-align: center;
+  animation: paso-entrar .28s ease-out both;
+}
+@keyframes paso-entrar {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tutorial__icono {
+  margin: .2rem 0 .35rem;
+  font-size: 2.7rem; line-height: 1;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35));
+}
+.tutorial__titulo {
+  font-family: var(--serif); font-weight: 800;
+  font-size: clamp(1.45rem, 5.5vw, 1.85rem);
+  color: var(--laton-claro);
+  margin: 0;
+}
+.tutorial__sub {
+  margin: .3rem 0 .85rem;
+  font-size: 1rem; color: #d6e8dc;
+}
+
+.tutorial__ejemplo { margin: 0 0 .9rem; }
+.tutorial__chip {
+  display: inline-block;
+  font-weight: 700; font-size: .95rem;
+  padding: .42rem 1.1rem; border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+}
+.tutorial__chip--dorado {
+  background: linear-gradient(180deg, var(--laton-claro) 0%, #d49830 100%);
+  color: var(--tinta);
+}
+.tutorial__chip--rojo {
+  background: linear-gradient(180deg, var(--arandano-claro) 0%, var(--arandano-oscuro) 100%);
+  color: #fff;
+}
+
+.tutorial__lista {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: .7rem;
+  text-align: left;
+}
+.tutorial__item {
+  display: flex; align-items: flex-start; gap: .75rem;
+  padding: .75rem .9rem; border-radius: 14px;
+  background: rgba(251, 244, 228, .08);
+  border: 1px solid rgba(227, 176, 75, .22);
+  font-size: 1.04rem; line-height: 1.48;
+  color: var(--papel);
+}
+.tutorial__item strong { color: var(--laton-claro); }
+.tutorial__num {
+  flex: none;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  background: var(--laton); color: var(--tinta);
+  font-weight: 800; font-size: .92rem;
+  margin-top: .08rem;
+}
+
+.tutorial__nota {
+  margin: .85rem 0 0;
+  padding: .65rem .85rem; border-radius: 12px;
+  background: rgba(227, 176, 75, .12);
+  border-left: 4px solid var(--laton-claro);
+  text-align: left;
+  font-size: .95rem; line-height: 1.45;
+  color: #f4ebd4;
+}
+
+.tutorial__nav {
+  display: flex; gap: .65rem; margin-top: 1.15rem;
+}
+.tutorial__btn { flex: 1; min-height: 50px; font-size: 1.04rem; }
+.tutorial__btn--principal { flex: 1.35; }
+
+.tutorial__pie {
+  margin-top: 1rem; padding-top: .85rem;
+  border-top: 1px dashed rgba(227, 176, 75, .32);
+  display: flex; flex-direction: column; align-items: center; gap: .35rem;
+}
+.tutorial__casilla {
+  display: inline-flex; align-items: center; gap: .6rem;
+  min-height: 44px; padding: .2rem .5rem;
+  font-size: .98rem; color: #e2efe6; cursor: pointer;
+}
+.tutorial__casilla input {
+  width: 1.3rem; height: 1.3rem; accent-color: var(--laton); cursor: pointer;
+}
+.tutorial__omitir {
+  background: none; border: 0; padding: .4rem .6rem;
+  min-height: 40px;
+  font: inherit; font-size: .9rem; font-weight: 700;
+  color: #bfd7c8; text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer; touch-action: manipulation;
+}
+@media (hover: hover) {
+  .tutorial__omitir:hover { color: var(--laton-claro); }
+}
+
 /* ───────── Móvil y accesibilidad ───────── */
 @media (max-width: 600px) {
   .guirnalda { height: 34px; }
@@ -962,10 +1157,17 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
   .chiche__tapa::before { width: 7px; height: 7px; top: -5px; border-width: 1.5px; }
   .chiche__nombre { font-size: .6rem; max-width: calc(var(--chiche-movil, 52px) + 16px); padding: 1px 5px; }
   .chiche--destacado .chiche__nombre { max-width: none; font-size: .68rem; padding: 1px 8px; }
+
+  .tutorial { padding: 1.15rem 1.05rem 1.1rem; border-radius: 20px; }
+  .tutorial__icono { font-size: 2.3rem; }
+  .tutorial__item { font-size: 1rem; padding: .68rem .78rem; }
+  .tutorial__nav { flex-direction: row; }
+  .tutorial__btn { font-size: .98rem; padding: .65rem .9rem; }
 }
 
 @media (max-width: 340px) {
   .pestanas { flex-direction: column; border-radius: 16px; }
+  .tutorial__nav { flex-direction: column-reverse; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -976,6 +1178,7 @@ button, input, label { -webkit-tap-highlight-color: transparent; }
   .boton::after, .etiqueta-grande,
   .arbol__estrella, .arbol__estrella::before, .arbol__guirnalda, .arbol__luz,
   .arbol__fila, .arbol__regalo, .chiche, .chiche--destacado .chiche__esfera,
-  .chiche-modal, .chiche-modal__contenido, .chiche-grande { animation: none; }
-  .boton, .pestana { transition: none; }
+  .chiche-modal, .chiche-modal__contenido, .chiche-grande,
+  .tutorial-fondo, .tutorial, .tutorial__cuerpo { animation: none; }
+  .boton, .pestana, .cabecera__ayuda, .tutorial__punto { transition: none; }
 }
